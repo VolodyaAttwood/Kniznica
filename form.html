@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nová kniha | Knižnica</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="home" href="index.html">KNIŽNICA</a><nav aria-label="Hlavná navigácia"><a href="index.html">Úvod</a><a href="knihy.html">Knihy</a><a href="table.html">Tabuľka</a><a href="form.html" aria-current="page">Formulár</a></nav></header>
+  <main>
+    <h1>Nová kniha</h1>
+    <section class="panel">
+      <h2 id="nadpisFormulara">Pridať knihu</h2>
+      <form id="formular">
+        <label>Názov<input id="nazov" maxlength="150" required></label>
+        <label>Autor<input id="autor" maxlength="120" required></label>
+        <label>Rok<input id="rok" type="number" min="1" max="9999" required></label>
+        <label id="poleCeny">Cena (€)<input id="cena" type="number" min="0" max="99999.99" step="0.01" required></label>
+        <div class="actions">
+          <button id="ulozit" type="submit">Pridať knihu</button>
+          <button id="zrusit" type="button" hidden>Zrušiť</button>
+        </div>
+      </form>
+    </section>
+    <p id="sprava" role="status"></p>
+  </main>
+</body>
+</html>

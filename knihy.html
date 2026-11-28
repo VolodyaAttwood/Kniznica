@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katalóg kníh | Knižnica</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="home" href="index.html">KNIŽNICA</a><nav aria-label="Hlavná navigácia"><a href="index.html">Úvod</a><a href="knihy.html" aria-current="page">Knihy</a><a href="table.html">Tabuľka</a><a href="form.html">Formulár</a></nav></header>
+  <main>
+    <h1>Katalóg kníh</h1>
+    <section class="panel">
+      <h2 id="nadpisFormulara">Pridať knihu</h2>
+      <form id="formular">
+        <label>Názov<input id="nazov" maxlength="150" required></label>
+        <label>Autor<input id="autor" maxlength="120" required></label>
+        <label>Rok<input id="rok" type="number" min="1" max="9999" required></label>
+        <label id="poleCeny">Cena (€)<input id="cena" type="number" min="0" max="99999.99" step="0.01" required></label>
+        <div class="actions">
+          <button id="ulozit" type="submit">Pridať knihu</button>
+          <button id="zrusit" type="button" hidden>Zrušiť</button>
+        </div>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>Zoznam kníh <span id="pocet"></span></h2>
+      <form id="filtre">
+        <label>Hľadať<input id="hladat" type="search" placeholder="Názov alebo autor"></label>
+        <label>Zoradiť podľa<select id="zoradit"><option value="id">ID</option><option value="nazov">Názov</option><option value="autor">Autor</option><option value="rok">Rok</option><option value="cena">Cena</option></select></label>
+        <label>Smer<select id="smer"><option value="ASC">Vzostupne</option><option value="DESC">Zostupne</option></select></label>
+        <button type="submit">Použiť filtre</button>
+      </form>
+      <p id="sprava" role="status" aria-live="polite"></p>
+      <div class="table-wrap" tabindex="0" aria-label="Tabuľka kníh">
+        <table>
+          <thead><tr><th>ID</th><th>Názov</th><th>Autor</th><th>Rok</th><th>Cena (€)</th><th>Akcia</th></tr></thead>
+          <tbody id="riadky"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

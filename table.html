@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabuľka kníh | Knižnica</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="home" href="index.html">KNIŽNICA</a><nav aria-label="Hlavná navigácia"><a href="index.html">Úvod</a><a href="knihy.html">Knihy</a><a href="table.html" aria-current="page">Tabuľka</a><a href="form.html">Formulár</a></nav></header>
+  <main>
+    <h1>Tabuľka kníh</h1>
+    <section class="panel">
+      <h2>Zoznam kníh <span id="pocet"></span></h2>
+      <form id="filtre">
+        <label>Hľadať<input id="hladat" type="search" placeholder="Názov alebo autor"></label>
+        <label>Zoradiť podľa<select id="zoradit"><option value="id">ID</option><option value="nazov">Názov</option><option value="autor">Autor</option><option value="rok">Rok</option><option value="cena">Cena</option></select></label>
+        <label>Smer<select id="smer"><option value="ASC">Vzostupne</option><option value="DESC">Zostupne</option></select></label>
+        <button type="submit">Použiť filtre</button>
+      </form>
+      <p id="sprava" role="status" aria-live="polite"></p>
+      <div class="table-wrap" tabindex="0" aria-label="Tabuľka kníh">
+        <table>
+          <thead><tr><th>ID</th><th>Názov</th><th>Autor</th><th>Rok</th><th>Cena (€)</th></tr></thead>
+          <tbody id="riadky"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
