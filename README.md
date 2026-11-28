@@ -1,15 +1,25 @@
 # Knižnica
 
-Распакуй архив и открой index.html. Для общего хранилища между страницами
-открывай папку через Live Server в VS Code. При открытии через file:// браузер
-может хранить данные отдельно для каждой страницы.
+Webová aplikácia na správu kníh. Umožňuje pridávať, upravovať a mazať knihy,
+vyhľadávať podľa názvu alebo autora, triediť záznamy a meniť ceny.
+Údaje sa ukladajú do databázy MySQL.
 
-- Úvod — главная страница.
-- Knihy — каталог с поиском, сортировкой, изменением цены, добавлением,
-  редактированием и удалением.
-- Tabuľka — таблица с поиском и сортировкой.
-- Formulár — отдельная форма добавления книги.
+## Spustenie projektu
 
-Данные хранятся в localStorage. В knihy.js функция poziadavka обрабатывает
-вызовы каталога локально. При подключении сервера её можно заменить на fetch
-к тем же маршрутам API. 404.html — шаблон страницы для будущего сервера.
+1. Stiahnite a rozbaľte projekt. Na spustenie potrebujete Node.js a XAMPP.
+2. V XAMPP spustite Apache a MySQL.
+3. Otvorte [phpMyAdmin](http://localhost/phpmyadmin), vytvorte databázu
+   `kniznica_db`, vyberte ju a importujte súbor `knihy.sql` z repozitára.
+4. V termináli v priečinku projektu spustite:
+
+   ```bash
+   npm install
+   node server.js
+   ```
+
+5. Otvorte [http://localhost:3000](http://localhost:3000).
+   Terminál so spusteným serverom nechajte otvorený.
+
+Server predvolene očakáva lokálnu databázu na porte `3306`,
+používateľa `root` a prázdne heslo. Pri inom nastavení upravte
+pripojenie k databáze v súbore `server.js`.
