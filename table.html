@@ -14,10 +14,11 @@
     <section class="panel">
       <h2>Zoznam kníh <span id="pocet"></span></h2>
       <form id="filtre">
-        <label>Hľadať<input id="hladat" type="search" placeholder="Názov alebo autor"></label>
-        <label>Zoradiť podľa<select id="zoradit"><option value="id">ID</option><option value="nazov">Názov</option><option value="autor">Autor</option><option value="rok">Rok</option><option value="cena">Cena</option></select></label>
-        <label>Smer<select id="smer"><option value="ASC">Vzostupne</option><option value="DESC">Zostupne</option></select></label>
+        <label>Hľadať<input id="hladatInput" type="search" placeholder="Názov alebo autor"></label>
+        <label>Zoradiť podľa<select id="zoraditSelect"><option value="id">ID</option><option value="nazov">Názov</option><option value="autor">Autor</option><option value="rok">Rok</option><option value="cena">Cena</option></select></label>
+        <label>Smer<select id="smerSelect"><option value="ASC">Vzostupne</option><option value="DESC">Zostupne</option></select></label>
         <button type="submit">Použiť filtre</button>
+        <button id="resetFilterBtn" type="button">Zrušiť filter</button>
       </form>
       <p id="sprava" role="status" aria-live="polite"></p>
       <div class="table-wrap" tabindex="0" aria-label="Tabuľka kníh">

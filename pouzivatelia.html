@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Používatelia | Knižnica</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <script src="pouzivatelia.js" defer></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="home" href="index.html">KNIŽNICA</a>
+
+    <nav aria-label="Hlavná navigácia">
+      <a href="index.html">Úvod</a>
+      <a href="knihy.html">Knihy</a>
+      <a href="table.html">Tabuľka</a>
+      <a href="form.html">Formulár</a>
+      <a href="pouzivatelia.html" aria-current="page">Používatelia</a>
+      <a href="prihlasenie.html">Prihlásenie</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Používatelia</h1>
+
+    <section class="panel">
+      <h2>Registrácia</h2>
+
+      <form id="registraciaForm">
+        <label>
+          Meno
+          <input
+            id="meno"
+            maxlength="100"
+            autocomplete="name"
+            required
+          >
+        </label>
+
+        <label>
+          E-mail
+          <input
+            id="email"
+            type="email"
+            maxlength="150"
+            autocomplete="email"
+            required
+          >
+        </label>
+
+        <label>
+          Heslo
+          <input
+            id="heslo"
+            type="password"
+            minlength="6"
+            autocomplete="new-password"
+            required
+          >
+        </label>
+
+        <button type="submit">Zaregistrovať</button>
+      </form>
+
+      <p id="registraciaSprava" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Zoznam používateľov</h2>
+
+      <p id="zoznamSprava" role="status"></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Meno</th>
+              <th>E-mail</th>
+              <th>Akcia</th>
+            </tr>
+          </thead>
+
+          <tbody id="pouzivateliaBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

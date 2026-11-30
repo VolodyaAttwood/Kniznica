@@ -15,143 +15,27 @@ function oznam(text, chyba = false) {
   sprava.textContent = text;
   sprava.classList.toggle("chyba", chyba);
 }
-
-// Údaje sú uložené v prehliadači.
-const kluc = "cvicenie-kniznica";
-const ukazkoveKnihy = [
-  {
-    "id": 1,
-    "nazov": "Hobit",
-    "autor": "J. R. R. Tolkien",
-    "rok": 1937,
-    "cena": 12.5
-  },
-  {
-    "id": 2,
-    "nazov": "1984",
-    "autor": "George Orwell",
-    "rok": 1949,
-    "cena": 9.9
-  },
-  {
-    "id": 3,
-    "nazov": "Duna",
-    "autor": "Frank Herbert",
-    "rok": 1965,
-    "cena": 18.0
-  },
-  {
-    "id": 4,
-    "nazov": "Malý princ",
-    "autor": "Antoine de Saint-Exupéry",
-    "rok": 1943,
-    "cena": 8.9
-  },
-  {
-    "id": 5,
-    "nazov": "Farma zvierat",
-    "autor": "George Orwell",
-    "rok": 1945,
-    "cena": 7.5
-  },
-  {
-    "id": 6,
-    "nazov": "451 stupňov Fahrenheita",
-    "autor": "Ray Bradbury",
-    "rok": 1953,
-    "cena": 10.9
-  },
-  {
-    "id": 7,
-    "nazov": "Frankenstein",
-    "autor": "Mary Shelley",
-    "rok": 1818,
-    "cena": 9.5
-  },
-  {
-    "id": 8,
-    "nazov": "Dracula",
-    "autor": "Bram Stoker",
-    "rok": 1897,
-    "cena": 11.9
-  },
-  {
-    "id": 9,
-    "nazov": "Pýcha a predsudok",
-    "autor": "Jane Austen",
-    "rok": 1813,
-    "cena": 12.9
-  },
-  {
-    "id": 10,
-    "nazov": "Proces",
-    "autor": "Franz Kafka",
-    "rok": 1925,
-    "cena": 9.9
-  },
-  {
-    "id": 11,
-    "nazov": "Cudzinec",
-    "autor": "Albert Camus",
-    "rok": 1942,
-    "cena": 8.5
-  },
-  {
-    "id": 12,
-    "nazov": "Veľký Gatsby",
-    "autor": "F. Scott Fitzgerald",
-    "rok": 1925,
-    "cena": 10.5
-  },
-  {
-    "id": 13,
-    "nazov": "O myšiach a ľuďoch",
-    "autor": "John Steinbeck",
-    "rok": 1937,
-    "cena": 8.0
-  }
-];
-
 async function poziadavka(url, metoda = "GET", udaje) {
-  const adresa = new URL(url, "http://localhost");
-  const knihy = JSON.parse(localStorage.getItem(kluc) ?? JSON.stringify(ukazkoveKnihy));
-  if (metoda === "GET") {
-    const parametre = adresa.searchParams;
-    const vyraz = (parametre.get("hladat") ?? "").trim().toLocaleLowerCase("sk");
-    const stlpec = parametre.get("zoradit") ?? "id";
-    const smer = parametre.get("smer") === "DESC" ? -1 : 1;
-    const vysledky = knihy.filter(kniha => [kniha.nazov, kniha.autor]
-      .some(text => text.toLocaleLowerCase("sk").includes(vyraz)));
-    vysledky.sort((a, b) => {
-      const rozdiel = typeof a[stlpec] === "number"
-        ? a[stlpec] - b[stlpec]
-        : a[stlpec].localeCompare(b[stlpec], "sk");
-      return smer * rozdiel || a.id - b.id;
-    });
-    return { json: async () => vysledky };
+  const nastavenia = {
+    method: metoda
+  };
+
+  if (udaje !== undefined) {
+    nastavenia.headers = {
+      "Content-Type": "application/json"
+    };
+
+    nastavenia.body = JSON.stringify(udaje);
   }
 
-  if (metoda === "POST" || metoda === "PUT") {
-    if (!udaje.nazov || !udaje.autor) throw new Error("Vyplňte názov aj autora.");
+  const odpoved = await fetch(url, nastavenia);
+
+  if (!odpoved.ok) {
+    throw new Error(await odpoved.text());
   }
-  if (metoda === "POST") {
-    const id = Math.max(0, ...knihy.map(kniha => kniha.id)) + 1;
-    knihy.push({ id, ...udaje });
-  } else {
-    const id = Number(adresa.pathname.split("/")[3]);
-    const index = knihy.findIndex(kniha => kniha.id === id);
-    if (index < 0) throw new Error("Kniha sa nenašla.");
-    if (metoda === "DELETE") knihy.splice(index, 1);
-    if (metoda === "PUT") Object.assign(knihy[index], udaje);
-    if (metoda === "PATCH") {
-      const centy = Math.round(knihy[index].cena * 100) + Math.round(udaje.zmena * 100);
-      if (centy < 0 || centy > 9999999) throw new Error("Výsledná cena musí byť od 0 do 99 999,99 €.");
-      knihy[index].cena = centy / 100;
-    }
-  }
-  localStorage.setItem(kluc, JSON.stringify(knihy));
+
+  return odpoved;
 }
-
 function pridajTlacidlo(rodic, text, akcia) {
   const tlacidlo = document.createElement("button");
   tlacidlo.type = "button";
@@ -202,9 +86,9 @@ async function nacitajKnihy(sprava = "") {
   }
   const aktualneNacitanie = ++cisloNacitania;
   const parametre = new URLSearchParams({
-    hladat: prvok("hladat").value,
-    zoradit: prvok("zoradit").value,
-    smer: prvok("smer").value
+    hladat: prvok("hladatInput").value,
+    zoradit: prvok("zoraditSelect").value,
+    smer: prvok("smerSelect").value
   });
   try {
     const odpoved = await poziadavka(`${api}?${parametre}`);
@@ -271,4 +155,26 @@ prvok("filtre")?.addEventListener("submit", event => {
   event.preventDefault();
   nacitajKnihy();
 });
-if (riadky) nacitajKnihy();
+if (riadky) {
+  prvok("hladatInput").addEventListener("input", () => {
+    nacitajKnihy();
+  });
+
+  prvok("zoraditSelect").addEventListener("change", () => {
+    nacitajKnihy();
+  });
+
+  prvok("smerSelect").addEventListener("change", () => {
+    nacitajKnihy();
+  });
+
+  prvok("resetFilterBtn").addEventListener("click", () => {
+    prvok("hladatInput").value = "";
+    prvok("zoraditSelect").value = "id";
+    prvok("smerSelect").value = "ASC";
+
+    nacitajKnihy();
+  });
+
+  nacitajKnihy();
+}

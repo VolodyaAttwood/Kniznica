@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Prihlásenie | Knižnica</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <script src="prihlasenie.js" defer></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="home" href="index.html">KNIŽNICA</a>
+
+    <nav aria-label="Hlavná navigácia">
+      <a href="index.html">Úvod</a>
+      <a href="knihy.html">Knihy</a>
+      <a href="table.html">Tabuľka</a>
+      <a href="form.html">Formulár</a>
+      <a href="pouzivatelia.html">Používatelia</a>
+      <a href="prihlasenie.html" aria-current="page">Prihlásenie</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Prihlásenie</h1>
+
+    <section class="panel">
+      <form id="prihlasenieForm">
+        <label>
+          E-mail
+          <input
+            id="email"
+            type="email"
+            autocomplete="username"
+            required
+          >
+        </label>
+
+        <label>
+          Heslo
+          <input
+            id="heslo"
+            type="password"
+            autocomplete="current-password"
+            required
+          >
+        </label>
+
+        <button type="submit">Prihlásiť sa</button>
+      </form>
+
+      <p id="prihlasenieSprava" role="status"></p>
+
+      <a href="pouzivatelia.html">Vytvoriť účet</a>
+    </section>
+  </main>
+</body>
+</html>

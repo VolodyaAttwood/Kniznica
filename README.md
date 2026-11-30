@@ -1,15 +1,28 @@
 # Knižnica
 
-Webová aplikácia na správu kníh. Umožňuje pridávať, upravovať a mazať knihy,
-vyhľadávať podľa názvu alebo autora, triediť záznamy a meniť ceny.
-Údaje sa ukladajú do databázy MySQL.
+Projekt k predmetu Databázy a internet.
 
-## Spustenie projektu
+## Funkcie
 
-1. Stiahnite a rozbaľte projekt. Na spustenie potrebujete Node.js a XAMPP.
-2. V XAMPP spustite Apache a MySQL.
-3. Otvorte [phpMyAdmin](http://localhost/phpmyadmin), vytvorte databázu
-   `kniznica_db`, vyberte ju a importujte súbor `knihy.sql` z repozitára.
+- Pridávanie, úprava a mazanie kníh.
+- Zvyšovanie a znižovanie ceny.
+- Vyhľadávanie podľa názvu alebo autora.
+- Zoraďovanie kníh a zrušenie filtra.
+- Registrácia a mazanie používateľov.
+- Hashovanie hesiel pomocou bcryptjs.
+- Overenie prihlasovacích údajov.
+- Uloženie prihláseného používateľa do sessionStorage a odhlásenie.
+
+## Požiadavky
+
+- Node.js 18 alebo novší.
+- MySQL, napríklad cez XAMPP.
+
+## Spustenie
+
+1. V XAMPP spustite Apache a MySQL.
+2. V phpMyAdmin vytvorte databázu kniznica_db.
+3. Vyberte túto databázu a importujte export-db/kniznica_db.sql.
 4. V termináli v priečinku projektu spustite:
 
    ```bash
@@ -17,9 +30,15 @@ vyhľadávať podľa názvu alebo autora, triediť záznamy a meniť ceny.
    node server.js
    ```
 
-5. Otvorte [http://localhost:3000](http://localhost:3000).
-   Terminál so spusteným serverom nechajte otvorený.
+5. Otvorte http://localhost:3000.
 
-Server predvolene očakáva lokálnu databázu na porte `3306`,
-používateľa `root` a prázdne heslo. Pri inom nastavení upravte
-pripojenie k databáze v súbore `server.js`.
+Predvolené pripojenie k databáze používa adresu 127.0.0.1,
+port 3306, používateľa root a prázdne heslo.
+Pri inom nastavení upravte pripojenie v server.js.
+
+## Testovacie účty
+
+- test1@example.com
+- test2@example.com
+
+Heslo oboch testovacích účtov je tajne123.
